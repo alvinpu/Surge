@@ -9,8 +9,8 @@ function targetName(content) {
 }
 const REPORT = 'ai-picks-native-us-v1';
 const mode = typeof $argument === 'string' ? $argument : 'primary';
-const ruleVersion = 'us-native-risk-lt39-v1';
-const riskLimit = 39;
+const riskLimit = 50;
+const ruleVersion = 'us-native-risk-lt' + riskLimit + '-v1';
 const marker = '# AI Picks sync v1 ';
 
 function api(method, path, body) {
@@ -160,7 +160,7 @@ function logDetails(r) {
       }
     }
   }
-  return [r.time,'匹配 '+r.rows.length+' · 两家通过 '+dual.length+' · 美国原生且风险低于 39 并通过 '+r.rows.filter(x=>x.eligible).length,
+  return [r.time,'匹配 '+r.rows.length+' · 两家通过 '+dual.length+' · 美国原生且风险低于 '+riskLimit+' 并通过 '+r.rows.filter(x=>x.eligible).length,
     ...r.rows.filter(x=>x.eligible).map(x=>x.name+' · '+x.risk+' 分'),...redirects,r.note].join('\n');
 }
 
